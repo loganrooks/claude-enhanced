@@ -14,6 +14,36 @@ Save current session state for recovery or handoff.
 - Before stepping away mid-task
 - When context is complex and worth preserving
 
+---
+
+## Step 0: Persist Decisions (Pre-Checkpoint)
+
+Before saving state, ensure decisions are captured:
+
+### 0.1 Check for Pending Decisions
+```
+read_memory("pending_decisions")
+```
+
+If pending_decisions exists and has content:
+
+### 0.2 Formalize to ADRs
+For each significant decision in `pending_decisions`:
+1. Create ADR in `docs/decisions/NNN-title.md` using `.claude/templates/adr-template.md`
+2. Mark open questions as answered in requirements docs if applicable
+
+### 0.3 Update Related Docs
+- Requirements clarifications → requirements doc
+- Priority changes → `roadmap` memory
+- Implementation state → relevant status memory
+
+### 0.4 Clear Pending Decisions
+```
+write_memory("pending_decisions", "# Pending Decisions\n\n(Empty - cleared at checkpoint)")
+```
+
+---
+
 ## Step 1: Gather Current State
 
 ### Git State
@@ -37,6 +67,8 @@ Identify:
 - Blockers or pending decisions
 
 ## Step 2: Create Checkpoint Memory
+
+**IMPORTANT**: Include time in checkpoint name (YYYYMMDD_HHMM) to distinguish multiple checkpoints on the same day.
 
 ```
 write_memory("checkpoint_[YYYYMMDD_HHMM]", """
@@ -70,6 +102,25 @@ write_memory("checkpoint_[YYYYMMDD_HHMM]", """
 $ARGUMENTS
 """)
 ```
+
+## Step 2.5: Verification Gate (MANDATORY)
+
+**Do not proceed to git operations until all items verified.**
+
+```
+read_memory("roadmap")  # Is it current?
+read_memory("session_handoff")  # Is it complete?
+```
+
+Verify checklist:
+- [ ] `roadmap` reflects what was accomplished this session
+- [ ] `session_handoff` has sufficient detail for next session (audience: AI, not human)
+- [ ] `pending_decisions` is cleared (formalized to ADRs or discarded)
+- [ ] Any ADRs created are listed in roadmap's Key Decisions section
+
+If anything is stale, update it NOW before proceeding.
+
+---
 
 ## Step 3: Optional Git Checkpoint
 

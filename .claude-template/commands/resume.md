@@ -8,6 +8,20 @@ argument-hint: "[optional: memory-name]"
 
 Restore context from previous session to continue work efficiently.
 
+## Step 0: Activate Serena (REQUIRED FIRST)
+
+Serena project must be activated before any memory operations work.
+
+```
+mcp__serena__activate_project(project="[project-name]")
+```
+
+If this fails, check `mcp__serena__get_current_config()` for available projects.
+
+**Do not proceed until Serena is active.**
+
+---
+
 ## Step 1: Load Session Handoff
 
 ```
@@ -50,8 +64,9 @@ git diff --stat HEAD
 # List all available memories
 list_memories()
 
-# Always load project vision
+# Always load these core memories
 read_memory("project_overview")
+read_memory("roadmap")  # Current priorities and status
 
 # Load other relevant memories based on current work
 # Look for memories mentioned in handoff or matching current task

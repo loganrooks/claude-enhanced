@@ -2,6 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Quick Reference
+
+| Item | Value |
+|------|-------|
+| Type | Meta-project (Claude Code template generator) |
+| Phase | Active development |
+| Health | 66/100 |
+| Last Init | 2026-01-09 |
+
+**Commands**: No build/test/lint - documentation-only project
+
+## Workflow Preferences
+
+- **Autonomy**: Moderate - checkpoint before major changes
+- **Uncertainty**: Explore first, then ask if still unclear
+- **Dogfooding**: `.claude/` is active instance, `.claude-template/` is distributable
+
 ## Project Overview
 
 Claude-enhanced is an autonomous development system for Claude Code. It provides a `.claude-template` that can be copied to any project to enable:
@@ -118,6 +135,32 @@ cp -r .claude-template /path/to/test-project/.claude
 cd /path/to/test-project
 # Run /project:init
 ```
+
+## Health Assessment
+
+**Score**: 66/100 | **Assessed**: 2026-01-09
+
+| Category | Score | Notes |
+|----------|-------|-------|
+| Security | 9/10 | No secrets, documentation-only |
+| Documentation | 9/10 | Comprehensive, verified links |
+| Architecture | 8/10 | Clear gatherer/analyst pattern |
+| Quality | 7/10 | Consistent markdown structure |
+| Hygiene | 6/10 | Missing root .gitignore |
+| Workflow | 5/10 | No CI/CD (may be intentional) |
+| Testing | 2/10 | No automated tests |
+
+## Improvement Roadmap
+
+**P1 - Important**:
+1. Add root `.gitignore` for future code additions
+2. Consider automated tests for init system validation
+3. Decide on .claude/ tracking strategy (currently untracked, 423+ files)
+
+**P2 - Recommended**:
+- Review date-versioned docs in `docs/` for staleness
+- Consider Serena memory cleanup strategy
+- Enable additional MCP servers if needed (morphllm, tavily installed)
 
 ## Related Documentation
 

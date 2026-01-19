@@ -64,7 +64,7 @@ Share this diagnosis with the user: "I think the issue was [X]. Does that sound 
 ## Step 5: Capture Rich Signal
 
 Read the signal format specification:
-- **Format spec**: `.claude/guides/signal-format.md`
+- **Format spec**: `.claude/formats/signal-format.md`
 
 Create a signal conforming to that format:
 
@@ -106,7 +106,7 @@ Continuing with [next action]...
 
 ## What Makes a Good Signal
 
-See `.claude/guides/signal-format.md` for full schema and examples.
+See `.claude/formats/signal-format.md` for full schema and examples.
 
 Key qualities:
 - **Rich context**: Task, action, approach captured

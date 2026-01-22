@@ -68,26 +68,60 @@ Watch for these in conversation:
 
 ## ADR Format
 
-Template: `.claude/templates/adr-template.md`
-Store in: `docs/decisions/NNN-title.md`
+Template: `docs/templates/adr-template.md` (enhanced version with traceability)
+Store in: `docs/adrs/ADR-YYYY-MM-DD-NNN-title.md`
+
+The enhanced ADR template includes:
+- **YAML frontmatter** for machine-readable indexing
+- **Triggered by** section linking signals, questions, prior ADRs
+- **Supporting research** with claim IDs and confidence levels
+- **Predictions** with falsification conditions
+- **Process trace** capturing how the decision was made
+- **Outcome tracking** for post-implementation learning
+
+See template for full structure. Key sections:
 
 ```markdown
-# ADR-NNN: [Title]
+---
+id: ADR-YYYY-MM-DD-NNN
+title: "[Title]"
+status: proposed | accepted | implementing | implemented | assessed | superseded
+decision_confidence: high | medium | low
+triggered_by:
+  signals: []
+  questions: []
+supporting_research:
+  claims: []
+---
 
-## Status
-[Proposed | Accepted | Deprecated | Superseded by ADR-XXX]
+# [Title]
+
+## Summary
+[2-3 sentences: what, why, confidence]
 
 ## Context
-[What is the issue? What forces are at play?]
+[What prompted this? Signals, constraints, prior decisions]
 
-## Decision
-[What is the change being proposed/adopted?]
-
-## Consequences
-[What becomes easier? What becomes harder?]
+## Research Consulted
+[Claims with confidence levels, gaps identified]
 
 ## Alternatives Considered
-[What else was evaluated? Why not chosen?]
+[Each with: description, pros, cons, why rejected, reconsider if...]
+
+## Decision
+[What we're doing, why, assumptions made]
+
+## Predictions
+[Expected outcome, success criteria, falsification conditions]
+
+## Consequences
+[Positive, negative, risks with mitigations]
+
+## Process Trace
+[How decided: what was consulted, constraints, dissenting views]
+
+## Outcome Tracking
+[Filled post-implementation: actual outcome, assessment, learning]
 ```
 
 ## Integration Points

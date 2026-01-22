@@ -29,8 +29,9 @@ If pending_decisions exists and has content:
 
 ### 0.2 Formalize to ADRs
 For each significant decision in `pending_decisions`:
-1. Create ADR in `docs/decisions/NNN-title.md` using `.claude/templates/adr-template.md`
-2. Mark open questions as answered in requirements docs if applicable
+1. Create ADR in `docs/adrs/ADR-YYYY-MM-DD-NNN-title.md` using `docs/templates/adr-template.md`
+2. Include: triggered_by signals/questions, supporting_research, predictions
+3. Mark open questions as answered in requirements docs if applicable
 
 ### 0.3 Update Related Docs
 - Requirements clarifications → requirements doc

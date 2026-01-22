@@ -113,20 +113,28 @@ Why things are the way they are (link to ADRs)
 
 ### ADRs (Architecture Decision Records)
 Target: Future maintainers understanding past decisions
+
+Template: `docs/templates/adr-template.md`
+Location: `docs/adrs/ADR-YYYY-MM-DD-NNN-title.md`
+
+Enhanced ADRs include:
+- YAML frontmatter for machine-readable indexing
+- Links to triggering signals, questions, and research
+- Predictions with falsification conditions
+- Process trace (how the decision was made)
+- Outcome tracking (post-implementation learning)
+
+Key sections:
 ```markdown
-# ADR-001: [Decision Title]
-
-## Status
-Accepted | Superseded | Deprecated
-
-## Context
-What situation prompted this decision
-
-## Decision
-What we decided
-
-## Consequences
-What results from this decision (good and bad)
+## Summary          # 3-5 sentences
+## Context          # Signals, constraints, prior decisions
+## Research         # Claims consulted, gaps identified
+## Alternatives     # Each with pros, cons, rejection reason, reconsider-if
+## Decision         # What, why, assumptions
+## Predictions      # Expected outcome, success criteria, falsification
+## Consequences     # Positive, negative, risks
+## Process Trace    # How decided, what consulted, dissenting views
+## Outcome Tracking # Filled post-implementation
 ```
 
 ## Documentation Locations
@@ -136,7 +144,7 @@ What results from this decision (good and bad)
 | README | Project root | Each release |
 | API docs | Near code (docstrings) | With code changes |
 | Tutorials | docs/ | As needed |
-| ADRs | docs/adr/ | On major decisions |
+| ADRs | docs/adrs/ | On major decisions |
 | Changelog | CHANGELOG.md | Each release |
 
 ## Quality Criteria

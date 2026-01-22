@@ -1,116 +1,117 @@
-# Session Handoff: 2025-12-25
+# Session Handoff
 
-## What Was Accomplished This Session
+**For**: Next session
+**Date**: 2026-01-21
+**Status**: Self-improvement architecture designed and partially implemented
 
-### 1. Synced Plugin Updates to Scholardoc
-All autonomous-dev plugin updates synced and merged:
-- PR #5: Workflow commands, init rewrite, signal command
-- PR #6: GitHub-integrated PR commands (review-pr, create-pr)
-- PR #7: Smart PR detection for review-pr
+## What Was Done This Session
 
-### 2. New GitHub Integration Commands
-Created two new commands for GitHub workflow integration:
+### 1. Signal Capture Improvements
+- Captured 4 signals:
+  - Checkpoint naming needs timestamps (YYYYMMDD_HHMM)
+  - Signal command had wrong path reference
+  - Signals need priority field (fix_now vs defer)
+  - Reference updates should be automatic when standards change
 
-**`/project:review-pr`**
-- AI code review posted directly to GitHub
-- Smart PR detection: no args = current branch, --latest = most recent
-- Posts verdict (approve/request-changes/comment)
-- Adds line-specific comments via GitHub API
-- Flags: `--dry-run`, `--approve-if-clean`
+### 2. Question Registry Created
+- `docs/questions.yaml` - 9 questions captured
+- Tracks: status, addressed_by, implemented_in, related_research
+- Enables tracing from questions → research → decisions
 
-**`/project:create-pr`**
-- Intelligent PR creation with auto-generated descriptions
-- Analyzes commits and diff for summary
-- Extracts related issues from branch/commits
-- Flags: `--draft`, `--base`, `--title`, `--no-review`
+### 3. Enhanced ADR Template
+- `docs/templates/adr-template.md` - Major enhancement
+- New features:
+  - YAML frontmatter for machine-readable indexing
+  - Triggered_by: signals, questions, prior ADRs
+  - Supporting_research: claims, reports, gaps
+  - Predictions with falsification conditions
+  - Process trace (how decision was made)
+  - Outcome tracking (post-implementation learning)
+  - Progressive disclosure (4 levels of detail)
 
-### 3. Gap Analysis Updates
-- Completed: signal command, init rewrite, plugin sync
-- Deferred: progress visibility (P2), review criteria checklists (need data)
+### 4. First ADR Created
+- `docs/adrs/ADR-2026-01-21-001-self-improvement-architecture.md`
+- Documents the five-layer architecture:
+  - Knowledge Layer (claims, questions, acquisition protocols)
+  - Decision Layer (ADRs with predictions)
+  - Action Layer (modifications linked to ADRs)
+  - Outcome Layer (signals, assessments)
+  - Ideation Layer (brainstorming from signals/gaps)
 
-## Scholardoc Current State
+### 5. Dependency Tracking Design
+- Templates declare `applies_to` patterns
+- Instances declare `_template` reference
+- Enables automatic detection of what needs updating when standards change
+- Implemented in ADR template metadata
 
-**Branch**: `main` (up to date)
-**Open PR**: #4 - DocumentProfile feature (from Dec 24, CI passes)
+### 6. Reference Updates
+- Updated .claude-template/: templates, guides, commands
+- Synced to .claude/ dogfooding instance
+- Key files: adr-template.md, decision-capture.md, documentation.md, checkpoint.md
 
-### PR #4 Merge Conflict
-- Branch: `feature/document-profiles` 
-- Conflict: `.claude/commands/plan.md` (modified in both feature branch and today's merges)
-- Action needed: Merge main into feature branch, resolve conflict in plan.md, then merge PR
+## Key Artifacts Created
 
-### New Commands Available
+| Artifact | Location |
+|----------|----------|
+| Question Registry | `docs/questions.yaml` |
+| Enhanced ADR Template | `docs/templates/adr-template.md` |
+| First ADR | `docs/adrs/ADR-2026-01-21-001-...` |
+| Signals | `.claude/signals/corrections.jsonl` |
+
+## Process Learnings (Meta)
+
+1. **Should consult research BEFORE proposing designs** - User had to prompt this
+2. **Should seek second opinions** - Didn't deploy critique agent
+3. **Reference updates should be automatic** - Manual search is error-prone
+4. **Commands need restart to take effect** - Practical Claude Code knowledge
+
+## Next Session Priority
+
+**Evaluation Framework for Self-Improvement System**
+
+User's framing: "How we ought to evaluate interventions, our current system/architecture, the metrics we use, how we can measure them... what would we like to improve/maximize and how might we measure/capture this?"
+
+Key questions to explore:
+1. What are we trying to maximize? (Code quality? Speed? Minimal human intervention?)
+2. How do we measure if an intervention worked?
+3. Can we use agents/skills for automated evaluation?
+4. How do we connect outcomes back to the claims/decisions that led to them?
+
+This connects to:
+- Research system's calibration tracking (confidence vs outcomes)
+- ADR outcome tracking section
+- Signal verification status
+
+## Research to Consult
+
+- `docs/research/self-improvement-patterns.md` - Has metrics section
+- `docs/research/feedback-loops-self-improvement-research.md` - Signal types, DSPy
+- `docs/research-system-design.md` - Calibration tracking design
+
+## Open Questions (High Priority)
+
+From `docs/questions.yaml`:
+- Q-001: ADR template improvements (partially addressed)
+- Q-004: Critique agent vs other approaches
+- Q-005: Planning → implementation traceback
+- Q-009: Automatic dependency tracking
+
+## Files Modified (Uncommitted)
+
 ```
-/project:signal          # Capture corrections
-/project:init            # 6-phase onboarding with assessment
-/project:improve         # Self-improvement from signals
-/project:diagnose        # Enhanced diagnostics
-/project:analyze-logs    # Native Claude log analysis
-/project:review-pr       # AI review → GitHub
-/project:create-pr       # AI-generated PR descriptions
+.claude-template/commands/checkpoint.md
+.claude-template/guides/decision-capture.md
+.claude-template/guides/documentation.md
+.claude-template/templates/adr-template.md
++ docs/adrs/ADR-2026-01-21-001-self-improvement-architecture.md
++ docs/questions.yaml
++ docs/templates/adr-template.md
++ .claude/signals/corrections.jsonl
 ```
 
-## Next Session Tasks
+## To Resume
 
-### Immediate (Scholardoc)
-1. Start new Claude Code session in scholardoc directory
-2. Resolve PR #4 merge conflict:
-   ```bash
-   git checkout feature/document-profiles
-   git merge main
-   # Resolve conflict in .claude/commands/plan.md
-   git add .claude/commands/plan.md
-   git commit
-   git push
-   gh pr merge 4
-   ```
-3. Test `/project:init validate` on scholardoc
-4. Test `/project:review-pr --dry-run 4` (or use --latest after merge)
-
-### Development Workflow
-1. Use scholardoc for real development work
-2. Use `/project:signal` to capture corrections as they happen
-3. Run `/project:improve` periodically to process signals
-4. Use `/project:create-pr` when ready to open PRs
-5. Use `/project:review-pr` for AI-assisted code review
-
-## Key Commits
-
-| Repo | Branch | Commit | Description |
-|------|--------|--------|-------------|
-| claude-enhanced | feature/autonomous-dev-plugin | 4766bcd | Smart PR detection |
-| scholardoc | main | 68cf2d9 | All synced (via PR #7) |
-
-## Token Optimization Work (2025-12-26)
-
-### Problem Identified
-- Context usage at 86% (172k/200k tokens)
-- 62.4k system overhead + 24.1k skills/commands = 86.5k non-message tokens
-- Goal: Reduce by 35% (~30k tokens)
-
-### Solution Created
-Created **safe, reversible** optimization framework:
-
-**Backups**: `~/.claude/backups/pre-optimization-20251226-132225/`
-- All framework .md files backed up
-- Rollback instructions documented
-
-**Three Configurations**:
-1. **CLAUDE.md** (standard) - 8.2k tokens - current active
-2. **CLAUDE.balanced.md** (recommended) - 4.8k tokens (-41%) - keeps TodoWrite
-3. **CLAUDE.minimal.md** (aggressive) - 2.6k tokens (-68%) - minimal functionality
-
-**Documentation**: `~/.claude/CONFIG_COMPARISON.md`
-- Comparison guide
-- Switching instructions
-- Testing checklist
-- Rollback procedures
-
-### Next Steps
-1. Test CLAUDE.balanced.md in new session
-2. Measure actual token savings vs functionality trade-offs
-3. Decide on permanent configuration
-4. Load optional components on-demand as needed
-
-## Branch Status
-- **claude-enhanced**: `feature/autonomous-dev-plugin` - uncommitted: .serena/, docs/
-- **scholardoc**: `main` - clean, up to date
+1. Load this handoff + `docs/questions.yaml`
+2. Read research on metrics: `docs/research/self-improvement-patterns.md` (Section 5: Metrics)
+3. Design evaluation framework for the self-improvement architecture
+4. Consider: What signals indicate the system is working? How to measure?
